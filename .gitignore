@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Python environments
+.venv/
+venv/
+nlp-service/.venv/
+nlp-service/venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+nlp-service/.env
+
+# Build outputs
+frontend/dist/
+frontend/build/
+backend/dist/
+
+# Logs & runtime uploads/reports
+logs/
+*.log
+backend/uploads/
+backend/reports/
+backend/coverage/
+frontend/coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Model cache
+nlp-service/models_cache/

@@ -1,0 +1,56 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+  nlp-service:
+    build:
+      context: ./nlp-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./nlp-service/.env.example
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_URL: http://localhost:3000
+      MONGO_URI: mongodb://mongo:27017/sentimentpulse
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_strong_32_char_secret}
+      NLP_SERVICE_URL: http://nlp-service:8000
+      REDIS_ENABLED: "true"
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - mongo
+      - redis
+      - nlp-service
+
+  frontend:
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
